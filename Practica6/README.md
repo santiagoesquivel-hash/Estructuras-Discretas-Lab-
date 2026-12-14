@@ -1,0 +1,78 @@
+# Práctica 6 : Árboles Binarios 
+
+## Crear la representación visual de los siguientes Árboles Binarios 
+
+* *(AB 4 Vacio (AB 3 Vacio (AB 5 Vacio Vacio)))*
+
+``` mermaid 
+%%{init: {'flowchart':{'curve': 'linear'}}}%%
+    graph TB
+    A((4)) --- X1
+    A --- B((3))
+    B --- X2
+    B --- C((5))
+
+    style X1 fill:transparent,stroke:transparent,color:transparent
+    style X2 fill:transparent,stroke:transparent,color:transparent
+
+    linkStyle 0,2 stroke:transparent
+``` 
+
+* *(AB 3 (AB 7 (AB 12 Vacio Vacio) Vacio) (AB 6 (AB 11 Vacio Vacio) (AB 10 Vacio Vacio)))*
+
+``` mermaid 
+%%{init: {'flowchart':{'curve': 'linear'}}}%%
+    graph TB
+    A((3))---B((7))
+    A---C((6))
+    B---D((12))
+    B---X
+    C---E((11))
+    C---F((10))
+
+    style X fill:transparent,stroke:transparent,color:transparent
+    linkStyle 3 stroke:transparent
+``` 
+
+* *(AB 8 (AB 6 (AB 1 Vacio (AB 4 (AB 2 Vacio Vacio) Vacio))(AB 7 Vacio Vacio))(AB 15 Vacio Vacio))*
+
+``` mermaid 
+%%{init: {'flowchart':{'curve': 'linear'}}}%%
+    graph TB
+    A((8))---B((6))
+    A---C((15))
+    B---D((1))
+    B---E((7))
+    D---X1
+    D---F((4))
+    F---G((2))
+    F---X2
+    style X1 fill:transparent,stroke:transparent,color:transparent
+    style X2 fill:transparent,stroke:transparent,color:transparent
+
+    linkStyle 4,7 stroke:transparent
+``` 
+## Preguntas 
+
+### De acuerdo con el ejemplo de la función foldl o foldr, ¿el árbol resultante es un BST balanceado?
+
+En el ejemplo y aprovechando mi función esBalanceado el Árbol que resulta con las dos funciones no es balanceado. 
+
+### De manera conceptual, ¿cuál sería la idea para que foldr o foldl nos ayude a insertar BST balanceados?
+
+Considero que estas funciones nos ayudarían a insertar elementos a un árbol BST balanceado dada una lista ordenada de mayor a menor o viceversa el árbol generado puede cambiar dependiendo de cual usemos, pudiendo generar un árbol balanceado. Pero como se mencionó primero se deberá organizar la lista para que el elemento del "medio" quede primero o último para que los demás se repartan en cada lado. 
+
+### ¿Cuáles son las ventajas que tienen las funciones foldl sobre foldr? 
+
+* Con la función foldl se empieza a recorrer la lista de izquierda a derecha 
+* El acumulador recibe el resultado del proceso de cada elemento
+* Utiliza la recursión de cola
+* Es más eficiente en el uso de memoria 
+
+### ¿Cuáles son las ventajas que tienen las funciones foldr sobre foldl? 
+
+* Con la función foldr se empieza a recorrer la lista de derecha a izquierda 
+* Cuenta con un acumulador para lograr ese recorrido
+* Hace más sencilla la construcción de listas con el operador ":"
+* Permite trabajar con listas infinitas dependiendo de la función que trabaje y la evaluación perezosa de Haskell
+* El acumulador lo utiliza para combinar cada elemento con el resultado del procesamiento de los elementos consecutivos
