@@ -1,5 +1,10 @@
 # Práctica 6 : Árboles Binarios 
 
+## Objetivo 
+Considero que el objetivo es poder identificar la estructura de los Árboles binarios de manera gŕafica y escrita, además de poder operarlos recursivamente para analizarlos, crearlos y modificarlos además de poder introducir de manera más concreta las funciones foldl y foldr.
+
+* Tiempo empleado en la práctica: 3-4 horas, por errores de sintaxis y poder contemplar todos los casos del test.  
+
 ## Crear la representación visual de los siguientes Árboles Binarios 
 
 * *(AB 4 Vacio (AB 3 Vacio (AB 5 Vacio Vacio)))*
