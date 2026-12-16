@@ -28,7 +28,7 @@ Considero que el objetivo es poder identificar la estructura de los Árboles bin
     style X3 fill: transparent,stroke:transparent,color:transparent
     style X4 fill: transparent,stroke:transparent,color:transparent
 
-    linkStyle 1,5,7,9 stroke:transparent
+    linkStyle 2,6,8,10 stroke:transparent
 ``` 
 
 ## Crear la representación visual de los siguientes Árboles Binarios 
