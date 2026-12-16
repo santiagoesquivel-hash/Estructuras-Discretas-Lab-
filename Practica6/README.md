@@ -5,6 +5,22 @@ Considero que el objetivo es poder identificar la estructura de los Árboles bin
 
 * Tiempo empleado en la práctica: 3-4 horas, por errores de sintaxis y poder contemplar todos los casos del test.  
 
+## Crear dos Árboles Binarios
+* *(AB 1 (AB 9 (Vacio)(AB 7 Vacio Vacio))(AB 8((AB 7(AB 7 Vacio Vacio) (AB 8 Vacio (AB 8 Vacio(AB 8 Vacio Vacio)))))))*
+``` mermaid 
+%%{init: {'flowchart':{'curve': 'linear'}}}%%
+    graph TB
+    A((4)) --- X1
+    A --- B((3))
+    B --- X2
+    B --- C((5))
+
+    style X1 fill:transparent,stroke:transparent,color:transparent
+    style X2 fill:transparent,stroke:transparent,color:transparent
+
+    linkStyle 0,2 stroke:transparent
+``` 
+
 ## Crear la representación visual de los siguientes Árboles Binarios 
 
 * *(AB 4 Vacio (AB 3 Vacio (AB 5 Vacio Vacio)))*
