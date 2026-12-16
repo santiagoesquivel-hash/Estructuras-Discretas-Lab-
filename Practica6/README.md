@@ -16,19 +16,22 @@ Considero que el objetivo es poder identificar la estructura de los Árboles bin
     B --- D((7))
     C --- E((7))
     C --- F((8))
-    D --- X2
+    E --- X2
+    E --- J((7))
+    D --- X3
     D --- G((7))
-    F --- X3
+    F --- X4
     F --- H((8))
-    H --- X4
+    H --- X5
     H --- I((8))
 
     style X1 fill: transparent,stroke:transparent,color:transparent
     style X2 fill: transparent,stroke:transparent,color:transparent
     style X3 fill: transparent,stroke:transparent,color:transparent
     style X4 fill: transparent,stroke:transparent,color:transparent
+    style X5 fill: transparent,stroke:transparent,color:transparent
 
-    linkStyle 2,6,8,10 stroke:transparent
+    linkStyle 2,6,8,10,12 stroke:transparent
 ``` 
 
 ## Crear la representación visual de los siguientes Árboles Binarios 
