@@ -32,7 +32,31 @@ Considero que el objetivo es poder identificar la estructura de los Árboles bin
     style X5 fill: transparent,stroke:transparent,color:transparent
 
     linkStyle 2,6,8,10,12 stroke:transparent
-``` 
+```     
+* *(AB 10 (AB 8 (AB 6 (AB 4 Vacio Vacio)(AB 4 Vacio Vacio)) Vacio)(AB 2 (AB 4 (AB 6 (AB 8 Vacio Vacio)(AB 8 Vacio Vacio)) Vacio) Vacio))*
+
+``` mermaid 
+%%{init: {'flowchart':{'curve': 'linear'}}}%%
+    graph TB
+    A((10)) --- B((8))
+    A --- C((2))
+    B --- D((6))
+    B --- X1
+    D --- E((4))
+    D --- F((4))
+    C --- G((4))
+    C --- X2
+    G --- H((6))
+    G --- X3
+    H --- I((8))
+    H --- J((8))
+
+    style X1 fill: transparent,stroke:transparent,color:transparent
+    style X2 fill: transparent,stroke:transparent,color:transparent
+    style X3 fill: transparent,stroke:transparent,color:transparent
+
+    linkStyle 3,7,9 stroke:transparent
+```   
 
 ## Crear la representación visual de los siguientes Árboles Binarios 
 
