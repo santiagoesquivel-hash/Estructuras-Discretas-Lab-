@@ -85,7 +85,7 @@ linea1 = Linea
       ]
   }
 
--- Línea 2 (Morado): Tacubaya - Tepalcates
+-- Linea 2 (Morado): Tacubaya - Tepalcates
 linea2 :: Linea
 linea2 = Linea
   { idLinea     = 2
@@ -129,7 +129,7 @@ linea2 = Linea
       ]
   }
 
--- Línea 3 (Verde): Tenayuca - Pueblo Santa Cruz Atoyac
+-- Linea 3 (Verde): Tenayuca - Pueblo Santa Cruz Atoyac
 linea3 :: Linea
 linea3 = Linea
   { idLinea     = 3
@@ -177,7 +177,7 @@ linea3 = Linea
       ]
   }
 
--- Línea 7 (Verde Oscuro): Indios Verdes - Campo Marte
+-- Linea 7 (Verde Oscuro): Indios Verdes - Campo Marte
 linea7 :: Linea
 linea7 = Linea
   { idLinea     = 7
