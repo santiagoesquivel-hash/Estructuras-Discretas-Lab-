@@ -22,7 +22,7 @@ compartirEstacion [] [] = []
 compartirEstacion [] (x:xs) = []
 compartirEstacion (x:xs) [] = []
 compartirEstacion (x:xs) (y:ys) 
-                    | exisEstacion x (y:ys) = x:(compartirEstacion xs ys)
+                    | exisEstacion x (y:ys) = x:(compartirEstacion xs y:ys)
                     | otherwise = compartirEstacion xs (y:ys)
 
 {-Función exisEstacion
