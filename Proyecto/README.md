@@ -6,17 +6,19 @@ Considero que el objetivo es poner en práctica todo lo aprendido anteriormente 
 que es el sistema de movilidad del Metrobús,con todas las estrcuturas vistas y como operarlas.
 Además de tener cierta "introducción" al lenguaje de LaTex para desarrollar la documentación del proyecto con ayuda de una IA y la plataforma de Youtube.
 
-* Tiempo empleado: 6-9 horas debido a la documentación e implementación de las funciones, corrección de errores y pruebas a las funciones
+* Tiempo empleado: 7-10 horas debido a la documentación e implementación de las funciones, corrección de errores y pruebas a las funciones
 
 ## Funcionamiento 
 
 EL proyecto se desarrollo en **Haskell** en el cual se construyeron 4 líneas (Linea1, Linea2, Linea3, Linea7) utilizando listas para las Estaciones de cada una y apartir de estas generar otras listas o arboles balanceados.
 El proyecto consta de 3 archivos:
+
     * Modulo LineasMetrobus: con los datos de la red con los que se operará
     * Modulo Auxiliar: con funciones de apoyo para el completo funcionamiento del archivo principal
     * Archivo principal: contiene todas las funciones requeridas en el desarrollo del proyecto.
 
 Las funciones podemos divirlas en 3 grupos:
+
     * Consultas de líneas:
         * estacionesLinea: Recibe una linea y cuenta las estaciones que contiene, si no existe la linea devolverá 0.
         * totalEstaciones: No recibe nada y cuando es llamada devuelve el total de todas las estaciones de las 4 líneas.
@@ -83,5 +85,5 @@ True
 
 ## Notas
 
-El proyecto desarrollado únicamente opera con 4 rutas del sistema de Red Metrobús, además de que el nombre de las estaciones por cuestiones de visualización al mostrar la lista de las estaciones se tuvo que borrar los acentos y cambiar la letra ñ por (ni), esto también incluye "lineax" (sin acento, donde x es 1,2,3 o 7). 
-En el tipo de dato Red Metrobús contiene más identificadores para cada línea (colorLinea,id,nombreLinea) de los que casi no se utilizaron para el desarrollo del proyecto por no ser indispensables, pero pueden usarse para mejorar el mismo proyecto en un futuro. 
+El proyecto fue desarrollado de manera individual, únicamente opera con 4 rutas del sistema de Red Metrobús, además de que el nombre de las estaciones por cuestiones de visualización al mostrar la lista de las estaciones se tuvo que borrar los acentos y cambiar la letra ñ por (ni), esto también incluye "lineax" (sin acento, donde x es 1,2,3 o 7). 
+En el tipo de dato Linea contiene más identificadores para cada línea (colorLinea,id,nombreLinea) de los que casi no se utilizaron para el desarrollo del proyecto por no ser indispensables, pero pueden usarse para mejorar el mismo proyecto en un futuro. 
