@@ -22,7 +22,7 @@ compartirEstacion [] [] = []
 compartirEstacion [] (x:xs) = []
 compartirEstacion (x:xs) [] = []
 compartirEstacion (x:xs) (y:ys) 
-                    | exisEstacion x (y:ys) = x:(compartirEstacion xs y:ys)
+                    | exisEstacion x (y:ys) = x:(compartirEstacion xs (y:ys))
                     | otherwise = compartirEstacion xs (y:ys)
 
 {-Función exisEstacion
@@ -62,8 +62,9 @@ existeLinea linea (l:ls) = if ((nombreLinea linea) == (nombreLinea l))
                                 else existeLinea linea ls
 
 {-Función agregar
-    Descripción: Ingresa una estación y una lista de estaciones y devuelve la lista con la nueva estación agregada.
-    Cuando la lista está vacía, coloca la estación en una lista unitaria.
+    Descripción: Ingresa una estación y una lista de estaciones y devuelve la lista con la nueva estación agregada al final.
+    Si la lista está vacía, coloca la estación en una lista unitaria; de lo contrario, conserva la cabeza y continúa
+    recursivamente hasta el final de la lista.
     Uso: agregar (Estacion "Nueva") [] = [Estacion "Nueva"]
 -}
 agregar :: Estacion -> [Estacion] -> [Estacion]
@@ -98,11 +99,10 @@ estacionesTrayecto a b (x:xs)
                         | a == x = x:(encadena b xs)
                         | a /= x = estacionesTrayecto a b xs
                         | otherwise = [] 
-
 {-Función dividirEstaciones
     Descripción: Ingresa una lista de estaciones y un acumulador de dos listas (inicialmente vacías), y reparte las
-    estaciones alternadamente en ambas listas. Si queda un solo elemento, lo agrega a la primera lista. Cuando la lista
-    original se vacía, devuelve la tupla con las dos listas resultantes.
+    estaciones alternadamente en ambas listas (invirtiendo el orden de inserción). Si queda un solo elemento, lo agrega a
+    la primera lista. Cuando la lista original se vacía, devuelve la tupla con las dos listas resultantes.
     Uso: dividirEstaciones [Estacion "A", Estacion "B", Estacion "C"] ([],[]) = ([Estacion "C", Estacion "A"], [Estacion "B"])
 -}
 dividirEstaciones :: [Estacion] -> ([Estacion],[Estacion]) -> ([Estacion],[Estacion]) 
@@ -170,3 +170,25 @@ buscar _ Vacio = False
 buscar x (AB r ti td) 
                     | x == r = True 
                     | otherwise = (buscar x ti) || (buscar x td) 
+
+{-Función primero
+    Descripción: Ingresa una estación y una lista de estaciones y devuelve un número entero que representa la posición
+    (índice base 0) en la que aparece dicha estación. Si la lista está vacía, devuelve 0. Si la estación coincide con la
+    cabeza, devuelve 0; de lo contrario, suma 1 y continúa buscando recursivamente en el resto de la lista.
+    Uso: primero (Estacion "Amores") [Estacion "Viaducto", Estacion "Amores"] = 1
+-}
+primero :: Estacion -> [Estacion] -> Int  
+primero _  [] = 0
+primero e1 (x:xs) = if (e1 == x)
+                    then 0
+                    else 1 + primero e1 xs 
+
+{-Función reversa
+    Descripción: Ingresa una lista de estaciones y devuelve la misma lista con los elementos en orden inverso. Si la lista
+    está vacía, devuelve una lista vacía. En caso contrario, invierte recursivamente el resto de la lista y concatena la
+    cabeza al final.
+    Uso: reversa [Estacion "Viaducto", Estacion "Amores"] = [Estacion "Amores", Estacion "Viaducto"]
+-}
+reversa :: [Estacion] -> [Estacion]
+reversa [] = []
+reversa (x:xs) = reversa xs ++ [x]

@@ -4,13 +4,13 @@ import Auxiliar
 {-Función estacionesLinea
     Descripción: Ingresa una línea del Metrobús y devuelve un número entero que representa la cantidad de estaciones que contiene.
     Comprueba que la línea ingresada pertenezca a alguna de las líneas existentes (1, 2, 3 o 7). Si pertenece, cuenta sus 
-    estaciones, de lo contrario, devuelve 0.
+    estaciones; de lo contrario, lanza un error indicando que la línea es inválida.
     Uso: estacionesLinea linea1 = 46
 -}
 estacionesLinea :: Linea -> Int 
 estacionesLinea linea
-  | (linea == linea1 || linea == linea2 || linea == linea3 || linea == linea7) = contarEstaciones (estaciones linea)
-  | otherwise = 0
+  | existeLinea linea redMetrobus = contarEstaciones (estaciones linea)
+  | otherwise = error "Línea inválida"
 
 {-Función totalEstaciones
     Descripción: Devuelve un número entero que representa la cantidad total de estaciones que existen en la red del Metrobús.
@@ -23,17 +23,19 @@ totalEstaciones = estacionesLinea linea1 + estacionesLinea linea2 + estacionesLi
 {-Función transbordos
     Descripción: Ingresa dos líneas del Metrobús y devuelve una lista con las estaciones que comparten ambas líneas.
     Comprueba que las líneas sean diferentes y que las dos pertenezcan a la red del Metrobús. Si se cumplen ambas condiciones,
-    obtiene las estaciones compartidas, de lo contrario, devuelve una lista vacía.
+    obtiene las estaciones compartidas; de lo contrario, lanza un error indicando si se ingresó la misma línea dos veces o si
+    una línea es inválida.
     Uso: transbordos linea1 linea2 = [Estacion "Nuevo Leon"]
 -}
 transbordos :: Linea -> Linea -> [Estacion]
 transbordos l1 l2 
-            | (l1 /= l2) && (existeLinea l1 redMetrobus) && (existeLinea l2 redMetrobus) = compartirEstacion (estaciones l1) (estaciones l2)
-            | otherwise = []
+            | l1 == l2 = error "Ingreso dos veces la misma línea"
+            | (existeLinea l1 redMetrobus) && (existeLinea l2 redMetrobus) = compartirEstacion (estaciones l1) (estaciones l2)
+            | otherwise = error "Línea inválida"
 
 {-Función existeEstacion
     Descripción: Ingresa una estación y una línea del Metrobús y devuelve una tupla que contiene un valor booleano y una lista
-    de cadenas de texto. Comprueba si la estación pertenece a la línea ingresada. Si existe, devuelve True y una lista vacía,
+    de cadenas de texto. Comprueba si la estación pertenece a la línea ingresada. Si existe, devuelve True y una lista vacía;
     de lo contrario, devuelve False y una lista con información de las líneas que comparten dicha estación.
     Uso: existeEstacion (Estacion "Nuevo Leon") linea1 = (True,[]) 
 -}
@@ -55,33 +57,42 @@ agregaEstacion nueva linea
 
 {-Función trayecto
     Descripción: Ingresa dos estaciones y una línea del Metrobús y devuelve una lista con las estaciones que forman el trayecto
-    entre ambas. Comprueba que las dos estaciones pertenezcan a la línea ingresada. Si existen, obtiene el recorrido mediante
-    la función estacionesTrayecto, de lo contrario, devuelve una lista vacía.
+    entre ambas. Comprueba que la línea pertenezca a la red y que las dos estaciones existan en ella; si no se cumplen estas
+    condiciones, lanza un error indicando si la línea o alguna estación es inválida. Compara la posición de ambas estaciones
+    mediante primero para obtener el recorrido con estacionesTrayecto en el orden correcto (invirtiendo la lista con reversa
+    si el origen aparece después del destino).
     Uso: trayecto (Estacion "Viaducto") (Estacion "Amores") linea2 = [Estacion "Viaducto",Estacion "Amores"]
 -}
 trayecto :: Estacion -> Estacion -> Linea -> [Estacion]
 trayecto e1 e2 linea
-            | exisEstacion e1 (estaciones linea) && exisEstacion e2 (estaciones linea) = (estacionesTrayecto e1 e2 (estaciones linea))
-            | otherwise = []
+            | existeLinea linea redMetrobus == False = error "Ingreso una línea inválida"
+            | checar == False = error "Ingreso una estación inválida"
+            | pos1 <= pos2 = estacionesTrayecto e1 e2 (estaciones linea)
+            | otherwise = estacionesTrayecto e1 e2 (reversa (estaciones linea))
+
+           where checar = exisEstacion e1 (estaciones linea) && exisEstacion e2 (estaciones linea)
+                 pos1 = primero e1 (estaciones linea)
+                 pos2 = primero e2 (estaciones linea)
 
 {-Función arbolTrayecto
     Descripción: Ingresa dos estaciones y una línea del Metrobús y devuelve un árbol binario que representa el trayecto entre
     ambas estaciones. Comprueba que la línea pertenezca a la red y que las dos estaciones existan en ella. Obtiene el trayecto
     mediante la función trayecto y lo divide en dos listas utilizando dividirEstaciones. Después construye el árbol utilizando
-    la función listaArbol y obtiene su raíz mediante la función raiz. Si alguna de las condiciones no se cumple, devuelve
-    un árbol vacío.
+    la función listaArbol y obtiene su raíz mediante la función raiz. Si alguna de las condiciones no se cumple, lanza un error
+    indicando si la línea o alguna estación es inválida.
     Uso: arbolTrayecto (Estacion "Tacubaya") (Estacion "Patriotismo") linea2 = AB (Estacion "De La Salle") 
     (AB (Estacion "Tacubaya") Vacio Vacio) (AB (Estacion "Patriotismo") Vacio (AB (Estacion "Parque Lira") Vacio Vacio))
 -}
 arbolTrayecto :: Estacion -> Estacion -> Linea -> Arbol Estacion
 arbolTrayecto e1 e2 l1 
-            | ((existeLinea l1 redMetrobus) && (exisEstacion e1 (estaciones l1)) && (exisEstacion e2 (estaciones l1)))
+            | existeLinea l1 redMetrobus == False = error "Ingreso una Línea inválida"
+            | (exisEstacion e1 (estaciones l1)) && (exisEstacion e2 (estaciones l1))
              = case dividirEstaciones (trayecto e1 e2 l1) ([],[]) of 
                     ([],[]) -> Vacio
                     ([x],[]) -> AB x Vacio Vacio
                     ([x],[y]) -> AB x (listaArbol [y]) Vacio  
                     (x:xs, y:ys) -> AB (raiz (x:xs)) (listaArbol xs) (listaArbol (y:ys))
-            | otherwise = Vacio 
+            | otherwise = error "Ingreso una estación inválida"
 
 {-Función estacionesTerminales
     Descripción: Ingresa un árbol binario de estaciones y devuelve una lista con las estaciones que se encuentran en sus
