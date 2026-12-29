@@ -85,5 +85,7 @@ True
 
 ## Notas
 
+* La estación que se añadio esta en la línea 1, para entenderse se deben deletrear las primeras 3 letras.
+
 El proyecto fue desarrollado de manera individual, únicamente opera con 4 rutas del sistema de Red Metrobús, además de que el nombre de las estaciones por cuestiones de visualización al mostrar la lista de las estaciones se tuvo que borrar los acentos y cambiar la letra ñ por (ni), esto también incluye "lineax" (sin acento, donde x es 1,2,3 o 7). 
 En el tipo de dato Linea contiene más identificadores para cada línea (colorLinea,id,nombreLinea) de los que casi no se utilizaron para el desarrollo del proyecto por no ser indispensables, pero pueden usarse para mejorar el mismo proyecto en un futuro. 

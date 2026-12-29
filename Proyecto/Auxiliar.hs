@@ -51,13 +51,13 @@ comparten x l1 (l:ls)
 
 {-Función existeLinea
     Descripción: Ingresa una línea y la red del Metrobús, y devuelve un valor booleano que indica si dicha línea existe en
-    la red. Si la red está vacía, devuelve False. Compara el nombre de la línea buscada con el de cada línea de la red
+    la red. Si la red está vacía, devuelve False. Compara el id de la línea buscada con el de cada línea de la red
     recursivamente hasta encontrar una coincidencia.
     Uso: existeLinea linea2 redMetrobus = True
 -}
 existeLinea :: Linea -> RedMetrobus -> Bool
 existeLinea linea [] = False
-existeLinea linea (l:ls) = if ((nombreLinea linea) == (nombreLinea l)) 
+existeLinea linea (l:ls) = if ((idLinea linea) == (idLinea l)) 
                                 then True 
                                 else existeLinea linea ls
 

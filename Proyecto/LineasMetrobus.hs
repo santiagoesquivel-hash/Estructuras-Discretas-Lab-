@@ -82,6 +82,7 @@ linea1 = Linea
       , Estacion "Santa Ursula"
       , Estacion "La Joya"
       , Estacion "El Caminero"
+      , Estacion "KNS K.Neck"
       ]
   }
 
